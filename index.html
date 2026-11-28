@@ -175,6 +175,10 @@ h1 span{color:var(--blue)}
 .shop-marketplaces{position:relative;isolation:isolate;overflow:hidden;margin-top:54px;padding:34px;border:1px solid rgba(190,255,208,.28);border-radius:24px;background:linear-gradient(135deg,rgba(58,132,79,.4),rgba(20,65,39,.34) 48%,rgba(9,32,20,.68));backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 24px 68px rgba(16,82,43,.2)}
 .shop-marketplaces:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.13),transparent 42%)}
 .shop-marketplaces>*{position:relative;z-index:1}
+.amazon-feature{margin-bottom:30px;padding:22px;border:1px solid rgba(255,255,255,.16);border-radius:20px;background:rgba(0,0,0,.16)}
+.amazon-feature h4{margin:0 0 16px;color:#f5f7fa;font-size:clamp(20px,3vw,28px);letter-spacing:-.035em}
+.amazon-feature-title{color:#ff9900}
+.amazon-feature-image{display:block;width:min(100%,1080px);height:auto;margin:0 auto;border-radius:12px;box-shadow:0 16px 44px rgba(0,0,0,.3)}
 .shop-intro{margin-bottom:24px}.shop-intro .eyebrow{font-size:10px;letter-spacing:2px;color:#b8ffd0}.shop-intro h3{font-size:clamp(27px,4vw,38px);letter-spacing:-.05em;margin:10px 0}.shop-intro p{font-size:13px;color:var(--muted);line-height:1.6}
 .marketplace-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .marketplace-link{position:relative;min-height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px 14px;border:1px solid rgba(221,255,231,.17);border-radius:16px;background:rgba(255,255,255,.055);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#f4f7fb;font-size:14px;font-weight:700;transition:background .2s ease,border-color .2s ease,transform .2s ease}
@@ -182,7 +186,7 @@ h1 span{color:var(--blue)}
 .marketplace-link:hover{background:rgba(160,255,188,.13);border-color:rgba(190,255,208,.4);transform:translateY(-2px)}
 @media(prefers-reduced-transparency:reduce){.shop-marketplaces{background:#102719;backdrop-filter:none;-webkit-backdrop-filter:none}.marketplace-link{background:#173523;backdrop-filter:none;-webkit-backdrop-filter:none}}
 @media(max-width:900px){.marketplace-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:650px){.shop-marketplaces{margin-top:38px;padding:22px 16px;border-radius:20px}.marketplace-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.marketplace-link{min-height:108px;padding:16px 10px;font-size:13px}.marketplace-logo{width:124px}.amazon-logo{width:52px;height:52px}.blinkit-logo{width:58px;height:58px}.flipkart-logo{width:124px;height:48px}.zepto-logo{width:124px;height:56px}.instamart-logo{width:124px;height:48px}.nav-buy{display:inline-flex;padding:9px 12px;font-size:10px;white-space:nowrap}}
+@media(max-width:650px){.shop-marketplaces{margin-top:38px;padding:22px 16px;border-radius:20px}.amazon-feature{padding:14px;margin-bottom:22px}.amazon-feature h4{margin-bottom:12px}.marketplace-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.marketplace-link{min-height:108px;padding:16px 10px;font-size:13px}.marketplace-logo{width:124px}.amazon-logo{width:52px;height:52px}.blinkit-logo{width:58px;height:58px}.flipkart-logo{width:124px;height:48px}.zepto-logo{width:124px;height:56px}.instamart-logo{width:124px;height:48px}.nav-buy{display:inline-flex;padding:9px 12px;font-size:10px;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -319,6 +323,7 @@ h1 span{color:var(--blue)}
   </div>
   <p class="disclaimer">Performance values such as CADR, room coverage, noise level, power consumption, filter efficiency and replacement interval are intentionally not claimed here. Add only values supported by product testing and supplier documentation.</p>
   <div class="shop-marketplaces" id="shop" aria-labelledby="shop-title">
+    <div class="amazon-feature"><h4><span class="amazon-feature-title">Amazon</span> Top Seller</h4><img class="amazon-feature-image" src="amazon-top-seller.png" alt="Amazon product listing screenshot for the Coway Airmega 100 air purifier"></div>
     <div class="shop-intro"><div class="eyebrow">Choose your marketplace</div><h3 id="shop-title">Buy it on</h3><p>Open a store to check current availability in your area.</p></div>
     <div class="marketplace-grid">
       <a class="marketplace-link" href="https://www.amazon.in/" target="_blank" rel="noopener noreferrer" aria-label="Open Amazon"><img class="marketplace-logo amazon-logo" src="Amazon.webp" alt="Amazon logo"><span class="store-arrow" aria-hidden="true">↗</span></a>
