@@ -172,6 +172,14 @@ h1 span{color:var(--blue)}
 @media(max-width:900px){.hero-highlights{padding-top:56px}.highlight-card{flex-basis:82vw;height:clamp(350px,55vw,520px)}}
 @media(max-width:650px){.hero-highlights{padding:50px 0 24px;margin-bottom:42px}.highlights-header{width:88vw;margin-bottom:24px;align-items:flex-end}.highlights-header h2{font-size:clamp(32px,8vw,44px)}.watch-film{font-size:14px}.highlight-track{gap:14px;padding-left:6vw;padding-right:6vw}.highlight-card{flex-basis:88vw;height:390px;border-radius:22px}.highlight-copy{left:24px;bottom:26px}.highlight-copy h3{font-size:36px}.highlight-controls{margin-top:12px}.highlight-dots{gap:9px;padding:12px 14px}.highlight-dot{width:8px;height:8px}.highlight-dot[aria-current="true"]{width:28px}.highlight-play{width:48px;height:48px}}
 @media(prefers-reduced-motion:reduce){.highlight-dot,.highlight-play{transition:none;scroll-behavior:auto}}
+.shop-marketplaces{margin-top:54px;padding:34px;border:1px solid var(--line);border-radius:24px;background:#0c1016}
+.shop-intro{margin-bottom:24px}.shop-intro .eyebrow{font-size:10px;letter-spacing:2px}.shop-intro h3{font-size:clamp(27px,4vw,38px);letter-spacing:-.05em;margin:10px 0}.shop-intro p{font-size:13px;color:var(--muted);line-height:1.6}
+.marketplace-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.marketplace-link{position:relative;min-height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px 14px;border:1px solid var(--line);border-radius:16px;background:#121923;color:#f4f7fb;font-size:14px;font-weight:700;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.marketplace-logo{display:block;width:148px;height:58px;max-width:100%;object-fit:contain;border-radius:8px}.amazon-logo{width:58px;height:58px}.blinkit-logo{width:62px;height:62px}.flipkart-logo{background:#fff;padding:7px}.zepto-logo{width:148px;height:60px}.instamart-logo{width:148px;height:54px}.store-arrow{position:absolute;right:12px;top:10px;color:var(--blue);font-size:16px}
+.marketplace-link:hover{background:#192230;border-color:var(--blue);transform:translateY(-2px)}
+@media(max-width:900px){.marketplace-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.shop-marketplaces{margin-top:38px;padding:22px 16px;border-radius:20px}.marketplace-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.marketplace-link{min-height:108px;padding:16px 10px;font-size:13px}.marketplace-logo{width:124px}.amazon-logo{width:52px;height:52px}.blinkit-logo{width:58px;height:58px}.flipkart-logo{width:124px;height:48px}.zepto-logo{width:124px;height:56px}.instamart-logo{width:124px;height:48px}.nav-buy{display:inline-flex;padding:9px 12px;font-size:10px;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -187,7 +195,7 @@ h1 span{color:var(--blue)}
   <nav class="navlinks" id="navlinks" aria-label="Main navigation">
     <a href="#showcase">Product</a><a href="#technology">Technology</a><a href="#features">Features</a><a href="#specifications">Specifications</a>
   </nav>
-  <a class="nav-buy" href="#buy">ENQUIRE NOW ↗</a>
+  <a class="nav-buy" href="#shop">SHOP NOW ↗</a>
   <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navlinks">☰</button>
 </header>
 
@@ -307,6 +315,16 @@ h1 span{color:var(--blue)}
     <div class="spec-card"><span>CONTROLS</span><strong>To be finalized</strong></div>
   </div>
   <p class="disclaimer">Performance values such as CADR, room coverage, noise level, power consumption, filter efficiency and replacement interval are intentionally not claimed here. Add only values supported by product testing and supplier documentation.</p>
+  <div class="shop-marketplaces" id="shop" aria-labelledby="shop-title">
+    <div class="shop-intro"><div class="eyebrow">Choose your marketplace</div><h3 id="shop-title">Buy it on</h3><p>Open a store to check current availability in your area.</p></div>
+    <div class="marketplace-grid">
+      <a class="marketplace-link" href="https://www.amazon.in/" target="_blank" rel="noopener noreferrer" aria-label="Open Amazon"><img class="marketplace-logo amazon-logo" src="Amazon.webp" alt="Amazon logo"><span class="store-arrow" aria-hidden="true">↗</span></a>
+      <a class="marketplace-link" href="https://www.flipkart.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Flipkart"><img class="marketplace-logo flipkart-logo" src="Flipkart.webp" alt="Flipkart logo"><span class="store-arrow" aria-hidden="true">↗</span></a>
+      <a class="marketplace-link" href="https://blinkit.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Blinkit"><img class="marketplace-logo blinkit-logo" src="Blinkit.webp" alt="Blinkit logo"><span class="store-arrow" aria-hidden="true">↗</span></a>
+      <a class="marketplace-link" href="https://www.zepto.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Zepto"><img class="marketplace-logo zepto-logo" src="Zepto.png" alt="Zepto logo"><span class="store-arrow" aria-hidden="true">↗</span></a>
+      <a class="marketplace-link" href="https://www.swiggy.com/instamart" target="_blank" rel="noopener noreferrer" aria-label="Open Instamart"><img class="marketplace-logo instamart-logo" src="Instamart%20log.avif" alt="Instamart logo"><span class="store-arrow" aria-hidden="true">↗</span></a>
+    </div>
+  </div>
 </section>
 
 <section class="cta" id="buy">
