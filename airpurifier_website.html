@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050608">
+<meta name="description" content="AirPurifier — Breathe Beyond. A premium air purification concept.">
+<title>AirPurifier — Breathe Beyond</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050608;--panel:#0d1118;--panel2:#111925;--blue:#2a4b78;--cyan:#2a4b78;--white:#f4f7fb;--muted:#929ba9;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
+.button:active,.nav-buy:active,.menu-toggle:active{transform:scale(.97)}
+.nav{height:78px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;position:fixed;inset:0 0 auto;z-index:30;background:rgba(5,6,8,.78);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07)}
+.brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:700;letter-spacing:-.8px}
+.brand svg{width:39px;height:39px;flex:none}
+.brand-name span{color:var(--blue)}
+.navlinks{display:flex;align-items:center;gap:32px}
+.navlinks a{font-size:12px;color:#aab2bd;transition:.25s}
+.navlinks a:hover{color:white}
+.nav-buy,.button{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:13px 22px;font-size:12px;font-weight:700;transition:.25s}
+.nav-buy{background:#f5f7fa;color:#080b10}
+.nav-buy:hover{background:var(--blue);transform:translateY(-2px)}
+.menu-toggle{display:none;background:none;border:0;color:white;font-size:25px}
+.hero{min-height:100vh;padding:125px 6% 55px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;position:relative;overflow:hidden;text-align:center}
+.hero-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;width:100%}
+.eyebrow{color:var(--blue);font-size:10px;letter-spacing:3.5px;font-weight:700;text-transform:uppercase}
+h1{font-size:clamp(60px,8vw,112px);line-height:.93;letter-spacing:-.085em;font-weight:700;margin:25px 0}
+h1 span{color:var(--blue)}
+.hero-copy>p{max-width:520px;color:var(--muted);font-size:14px;line-height:1.9;margin-left:auto;margin-right:auto}
+.actions{display:flex;align-items:center;gap:25px;margin-top:32px}
+.button-primary{background:var(--blue);color:#fff}
+.button-primary:hover{background:#fff;color:#2a4b78;transform:translateY(-3px)}
+.text-link{font-size:12px;color:#d8e0e9}
+.text-link:hover{color:var(--blue)}
+.hero-stats{display:flex;gap:35px;margin-top:65px}
+.stat strong{display:block;font-size:23px;margin-bottom:7px}
+.stat small{font-size:9px;letter-spacing:1.5px;color:#778291}
+.product-stage{height:min(610px,65vh);min-height:430px;width:min(100%,900px);margin:0 auto;position:relative;z-index:1;cursor:default;touch-action:auto}
+.drag-hint{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#7d8998;font-size:9px;letter-spacing:2px;pointer-events:none}
+.section{padding:115px 8%;border-top:1px solid rgba(255,255,255,.07)}
+.section-heading{text-align:center;max-width:700px;margin:0 auto 58px}
+.section-heading h2{font-size:clamp(36px,5vw,64px);letter-spacing:-.065em;line-height:1.04;margin:18px 0}
+.section-heading p{color:var(--muted);font-size:13px;line-height:1.9}
+.showcase{background:linear-gradient(180deg,#080b10,#06080c)}
+.showcase-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);grid-template-rows:280px 280px;gap:16px;max-width:1120px;margin:0 auto}
+.showcase-card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:18px;padding:30px;background:linear-gradient(145deg,#151d28,#090c12);isolation:isolate;transition:.3s}
+.showcase-card:hover{border-color:rgba(42,75,120,.5);transform:translateY(-4px)}
+.showcase-card.large{grid-row:span 2}
+.showcase-card .card-index{color:var(--blue);font-size:9px;letter-spacing:2.5px;font-weight:700}
+.showcase-card h3{font-size:24px;letter-spacing:-1px;margin:16px 0 10px;max-width:260px}
+.showcase-card p{color:#9aa5b2;font-size:12px;line-height:1.8;max-width:270px}
+.card-art{position:absolute;inset:auto 0 0 auto;width:62%;height:72%;z-index:-1;opacity:.9}
+.large .card-art{width:75%;height:85%}
+.mini-purifier{position:absolute;right:18%;bottom:-7%;width:105px;height:245px;border-radius:48px 48px 23px 23px;background:linear-gradient(90deg,#777f89,#f7f8f8 22%,#e7ebef 75%,#8e969f);box-shadow:20px 15px 55px #0009;transform:rotate(-7deg)}
+.mini-purifier:before{content:"";position:absolute;top:8px;left:13px;right:13px;height:10px;border-radius:50%;background:#242a32;box-shadow:0 4px 0 #aab2bb}
+.mini-purifier:after{content:"";position:absolute;left:9px;right:9px;top:75px;height:105px;border-radius:8px;background:repeating-linear-gradient(0deg,transparent 0 7px,#68717b 8px 9px);opacity:.28}
+.air-lines{position:absolute;right:5%;top:30%;width:180px;height:110px}
+.air-lines i{position:absolute;right:0;width:100%;height:25px;border-top:2px solid #2a4b78;border-radius:50%;transform:rotate(-12deg);filter:drop-shadow(0 0 7px #2a4b78)}
+.air-lines i:nth-child(2){top:30px;width:85%}.air-lines i:nth-child(3){top:60px;width:68%}
+.layers-art{position:absolute;right:8%;bottom:15%;display:flex;gap:7px;align-items:center;transform:rotate(-12deg)}
+.layers-art i{display:block;width:22px;height:125px;border-radius:8px;background:linear-gradient(90deg,#6e7884,#e2e8ed,#7b8794);box-shadow:0 8px 25px #0008}
+.layers-art i:nth-child(2){height:145px;background:linear-gradient(90deg,#ddd,#fff,#aab3bd)}
+.layers-art i:nth-child(3){height:135px;background:linear-gradient(90deg,#333b46,#77818d,#252b34)}
+.spec-strip{display:grid;grid-template-columns:repeat(4,1fr);margin-top:55px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.spec{padding:28px 18px;border-right:1px solid var(--line)}
+.spec:last-child{border:0}
+.spec strong{display:block;font-size:23px;margin-bottom:8px}
+.spec span{font-size:9px;letter-spacing:1.5px;color:#8792a0}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feature{background:linear-gradient(145deg,#121923,#090c11);border:1px solid var(--line);padding:30px;border-radius:16px;min-height:205px;transition:.3s}
+.feature:hover{transform:translateY(-4px);border-color:#2a4b7866}
+.feature-icon{color:var(--blue);font-size:26px;margin-bottom:25px}
+.feature h3{font-size:15px;margin-bottom:11px}
+.feature p{color:var(--muted);font-size:11px;line-height:1.8}
+.technology{background:radial-gradient(ellipse at 50% 50%,rgba(20,74,117,.14),transparent 65%),#080b10}
+.tech-layout{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.exploded-visual{height:510px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:radial-gradient(circle,#172536,#090d13 65%)}
+.exploded-stack{display:flex;flex-direction:column;align-items:center;gap:10px;transform:perspective(700px) rotateX(12deg)}
+.part{width:150px;height:48px;border-radius:50%;border:2px solid #bfc9d4;background:linear-gradient(90deg,#606d7a,#f2f5f7 25%,#aab4bf 75%,#515d69);box-shadow:0 13px 24px #0009;position:relative}
+.part.shell{height:105px;width:178px;border-radius:35px 35px 16px 16px;background:linear-gradient(90deg,#87919b,#f8f9fa 25%,#e5e9ed 75%,#727d88)}
+.part.filter{width:132px;height:75px;border-radius:12px;background:repeating-linear-gradient(90deg,#d9e0e7 0 3px,#87929e 4px 5px)}
+.part.carbon{width:138px;height:58px;border-radius:12px;background:repeating-linear-gradient(90deg,#1d252e 0 4px,#46515e 5px 7px)}
+.part.fan{width:125px;height:24px;background:linear-gradient(90deg,#303b47,#aeb8c3,#303b47)}
+.part.base{width:170px;height:28px;background:linear-gradient(90deg,#3e4853,#c2cbd3,#3d4853)}
+.tech-list{display:flex;flex-direction:column;gap:25px}
+.tech-item{display:flex;gap:18px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.tech-num{color:var(--blue);font-size:11px;font-weight:700;padding-top:3px}
+.tech-item h3{font-size:15px;margin-bottom:8px}
+.tech-item p{font-size:11px;color:var(--muted);line-height:1.8}
+.spec-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.spec-card{padding:26px;background:#10151d;border:1px solid var(--line);border-radius:13px}
+.spec-card span{font-size:9px;color:#84909e;letter-spacing:1.5px}
+.spec-card strong{display:block;font-size:19px;margin-top:10px}
+.disclaimer{font-size:10px;color:#788391;line-height:1.7;margin-top:22px}
+.cta{text-align:center;padding:135px 7%;background:radial-gradient(ellipse at center,rgba(23,103,164,.2),transparent 65%)}
+.cta h2{font-size:clamp(44px,7vw,86px);letter-spacing:-.075em;margin:20px 0}
+.cta p{font-size:13px;color:var(--muted);margin-bottom:30px}
+.footer{padding:38px 8%;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px;color:#788391;font-size:10px}
+.footer .brand{color:white}
+@media(max-width:900px){.hero{display:flex;flex-direction:column;text-align:center;padding-top:125px}.hero-copy>p{margin:auto}.actions,.hero-stats{justify-content:center}.product-stage{height:540px;width:100%}.showcase-grid{grid-template-columns:1fr 1fr}.showcase-card.large{grid-row:span 2}.tech-layout{gap:30px}.features-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.hero{padding-top:110px}.product-stage{height:430px;min-height:0;width:100%}.nav{padding:0 5%;height:68px}.nav-buy{display:none}.menu-toggle{display:block}.navlinks{display:flex;visibility:hidden;opacity:0;transform:translateY(-8px) scale(.985);transform-origin:top right;position:absolute;top:68px;left:0;right:0;background:rgba(8,11,16,.94);backdrop-filter:blur(22px) saturate(150%);padding:24px;flex-direction:column;gap:22px;border-bottom:1px solid var(--line);pointer-events:none;transition:opacity .2s ease,transform .25s cubic-bezier(.2,.8,.2,1),visibility .2s}.navlinks.open{visibility:visible;opacity:1;transform:none;pointer-events:auto}.hero{padding:115px 6% 40px}h1{letter-spacing:-.07em}.product-stage{height:440px;min-height:0}.hero-stats{gap:18px;margin-top:45px}.stat strong{font-size:18px}.section{padding:85px 6%}.showcase-grid{grid-template-columns:1fr;grid-template-rows:260px 230px 230px}.showcase-card.large{grid-row:auto}.spec-strip{grid-template-columns:1fr 1fr}.spec:nth-child(2){border-right:0}.spec:nth-child(-n+2){border-bottom:1px solid var(--line)}.features-grid{grid-template-columns:1fr}.tech-layout{grid-template-columns:1fr}.exploded-visual{height:400px}.footer{flex-direction:column;text-align:center}.spec-grid{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-transparency:reduce){.nav,.navlinks{background:#080b10;backdrop-filter:none}}
+@media(prefers-contrast:more){:root{--muted:#c4ccd6;--line:rgba(255,255,255,.32)}.navlinks{background:#050608;border:1px solid #fff}}
+
+/* Centered product artwork on the black hero */
+.hero{min-height:0;padding-bottom:0;justify-content:flex-start}
+.product-stage{height:auto;min-height:0;width:min(100%,1200px);margin:0 auto;display:flex;align-items:center;justify-content:center;cursor:default;touch-action:auto}
+.product-stage:active{cursor:default}
+.product-image{display:block;width:min(100%,1080px);height:auto;object-fit:contain;object-position:center;position:relative;z-index:1}
+@media(max-width:900px){.product-stage{width:min(100%,900px)}.product-image{width:min(100%,860px)}}
+@media(max-width:650px){.hero{padding-bottom:0}.product-image{width:100%}}
+@media(prefers-reduced-motion:reduce){.product-image{animation:none}}
+.design-section{background:#1c1c1e;color:#f5f5f7;padding:96px 6% 118px}
+.design-inner{max-width:1480px;margin:0 auto}
+.design-heading{max-width:980px;margin:0 auto 58px}
+.design-kicker{display:block;color:#8e8e93;font-size:18px;font-weight:600;margin-bottom:22px}
+.design-heading h2{font-size:clamp(54px,8vw,108px);line-height:.98;letter-spacing:-.075em;font-weight:700}
+.design-panel{min-height:690px;display:grid;grid-template-columns:minmax(300px,.72fr) minmax(0,1.28fr);align-items:center;gap:36px;padding:38px 38px 0;border-radius:32px;background:#000;overflow:hidden}
+.design-feature-list{display:grid;gap:14px;align-content:center}
+.design-feature{max-width:100%;border-radius:22px;background:#202023;overflow:hidden;transition:background .2s ease}
+.design-feature:hover{background:#2a2a2e}
+.design-feature-toggle{width:100%;min-height:66px;padding:14px 20px;display:flex;align-items:center;gap:14px;text-align:left;background:transparent;border:0;color:#f5f5f7;font-size:16px;font-weight:600;cursor:pointer}
+.design-plus{width:30px;height:30px;flex:none;border:1.5px solid rgba(255,255,255,.8);border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:400;line-height:1;transition:transform .25s ease}
+.design-feature-toggle[aria-expanded="true"] .design-plus{transform:rotate(45deg)}
+.design-feature-detail{margin:0;padding:0 22px 20px 64px;color:#b7b7bd;font-size:14px;line-height:1.55}
+.design-feature-detail[hidden]{display:none}
+.design-panel-art{height:100%;min-height:590px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.design-panel-art img{display:block;width:100%;height:100%;max-height:760px;object-fit:contain;object-position:center bottom}
+@media(max-width:900px){.design-section{padding:82px 5% 96px}.design-heading{margin-bottom:42px}.design-panel{min-height:0;grid-template-columns:minmax(250px,.8fr) minmax(0,1.2fr);gap:16px;padding:24px 24px 0;border-radius:28px}.design-panel-art{min-height:500px}}
+@media(max-width:650px){.design-section{padding:72px 6% 80px}.design-heading h2{font-size:clamp(48px,13vw,70px)}.design-kicker{font-size:16px;margin-bottom:16px}.design-heading{margin-bottom:32px}.design-panel{grid-template-columns:1fr;gap:16px;padding:18px 18px 0;border-radius:24px}.design-feature-list{order:1;gap:10px}.design-feature-toggle{min-height:58px;padding:12px 15px;font-size:14px}.design-plus{width:27px;height:27px;font-size:20px}.design-feature-detail{font-size:13px;padding:0 16px 17px 56px}.design-panel-art{order:2;min-height:0;height:min(95vw,470px)}.design-panel-art img{width:100%;height:100%}}
+@media(prefers-reduced-motion:reduce){.design-feature,.design-plus{transition:none}}
+.hero-video-frame{position:relative;flex:none;align-self:center;width:100vw;aspect-ratio:16/9;margin:0 0 clamp(36px,5vw,72px);overflow:hidden;background:#000}
+.hero-video{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+@media(max-width:650px){.hero-video-frame{margin-bottom:34px}}
+.hero-highlights{width:100vw;align-self:center;margin:0 0 62px;background:#1c1c1e;padding:72px 0 32px;overflow:hidden}
+.highlights-header{width:min(88vw,1480px);margin:0 auto 34px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.highlights-header h2{font-size:clamp(36px,5vw,64px);line-height:1.04;letter-spacing:-.055em}
+.watch-film{color:#4b9fff;font-size:clamp(15px,1.5vw,21px);text-decoration:none;white-space:nowrap}
+.watch-film:hover{color:#7ab8ff}
+.watch-film span{display:inline-grid;place-items:center;width:1.15em;height:1.15em;border:1px solid currentColor;border-radius:50%;font-size:.72em;margin-left:5px}
+.highlight-track{display:flex;gap:24px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 max(6vw,calc((100vw - 1480px)/2)) 12px}
+.highlight-track::-webkit-scrollbar{display:none}
+.highlight-card{position:relative;isolation:isolate;flex:0 0 min(72vw,1040px);height:clamp(360px,45vw,620px);overflow:hidden;border-radius:28px;background:#000;scroll-snap-align:center}
+.highlight-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2}
+.highlight-card:after{content:"";position:absolute;inset:35% 0 0;z-index:-1;background:linear-gradient(transparent,rgba(0,0,0,.88))}
+.highlight-copy{position:absolute;left:clamp(24px,4vw,56px);right:24px;bottom:clamp(24px,4vw,52px)}
+.highlight-index{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#c2c2c7;font-weight:600}
+.highlight-copy h3{font-size:clamp(32px,5vw,62px);line-height:1;letter-spacing:-.055em;margin-top:12px;max-width:720px}
+.highlight-graphic{position:absolute;inset:0;display:grid;place-items:center;z-index:-2;background:radial-gradient(ellipse at 50% 80%,#202a38,#08090c 65%)}
+.highlight-number{font-size:clamp(120px,28vw,380px);line-height:.8;font-weight:700;letter-spacing:-.1em;color:#dce7f8;opacity:.94}
+.highlight-air-lines{position:absolute;width:55%;height:34%;right:6%;top:26%;transform:rotate(-10deg)}
+.highlight-air-lines i{position:absolute;right:0;width:100%;height:25%;border-top:3px solid #78a9ed;border-radius:50%;filter:drop-shadow(0 0 12px #315b91)}
+.highlight-air-lines i:nth-child(2){top:30%;width:80%}.highlight-air-lines i:nth-child(3){top:60%;width:62%}
+.filter-stack{position:absolute;top:16%;right:18%;height:55%;display:flex;align-items:center;gap:14px;transform:rotate(-12deg)}
+.filter-stack i{display:block;width:clamp(20px,4vw,48px);height:80%;border-radius:14px;background:linear-gradient(90deg,#54677f,#e2e9f2,#8c9db2);box-shadow:0 18px 40px #0008}
+.filter-stack i:nth-child(2){height:100%;background:linear-gradient(90deg,#aabbd0,#fff,#aabbd0)}.filter-stack i:nth-child(3){height:88%;background:linear-gradient(90deg,#303945,#718198,#2b313a)}
+.highlight-controls{width:min(88vw,1480px);margin:18px auto 0;display:flex;justify-content:center;align-items:center;gap:14px}
+.highlight-dots{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:999px;background:#29292c}
+.highlight-dot{width:10px;height:10px;padding:0;border:0;border-radius:50%;background:#77777e;cursor:pointer;transition:width .2s ease,background .2s ease}
+.highlight-dot[aria-current="true"]{width:36px;background:#b7b7bd}
+.highlight-play{width:54px;height:54px;border:0;border-radius:50%;background:#29292c;color:#f5f5f7;font-size:18px;cursor:pointer;transition:transform .2s ease,background .2s ease}
+.highlight-play:hover{transform:scale(1.06);background:#39393d}
+@media(max-width:900px){.hero-highlights{padding-top:56px}.highlight-card{flex-basis:82vw;height:clamp(350px,55vw,520px)}}
+@media(max-width:650px){.hero-highlights{padding:50px 0 24px;margin-bottom:42px}.highlights-header{width:88vw;margin-bottom:24px;align-items:flex-end}.highlights-header h2{font-size:clamp(32px,8vw,44px)}.watch-film{font-size:14px}.highlight-track{gap:14px;padding-left:6vw;padding-right:6vw}.highlight-card{flex-basis:88vw;height:390px;border-radius:22px}.highlight-copy{left:24px;bottom:26px}.highlight-copy h3{font-size:36px}.highlight-controls{margin-top:12px}.highlight-dots{gap:9px;padding:12px 14px}.highlight-dot{width:8px;height:8px}.highlight-dot[aria-current="true"]{width:28px}.highlight-play{width:48px;height:48px}}
+@media(prefers-reduced-motion:reduce){.highlight-dot,.highlight-play{transition:none;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#home" aria-label="AirPurifier home">
+    <svg viewBox="0 0 50 50" fill="none" aria-hidden="true">
+      <path d="M5 15C16 6 29 8 39 13c6 3 5 9-2 10" stroke="#2a4b78" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M4 25c12-8 27-7 36 0 6 5 1 11-7 8" stroke="#2a4b78" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M9 35c8-5 17-5 23 0" stroke="#2a4b78" stroke-width="3.2" stroke-linecap="round"/>
+    </svg>
+    <span class="brand-name">Air<span>Purifier</span></span>
+  </a>
+  <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+    <a href="#showcase">Product</a><a href="#technology">Technology</a><a href="#features">Features</a><a href="#specifications">Specifications</a>
+  </nav>
+  <a class="nav-buy" href="#buy">ENQUIRE NOW ↗</a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navlinks">☰</button>
+</header>
+
+<main id="home">
+<section class="hero">
+  <div class="hero-video-frame">
+    <video class="hero-video" id="heroVideo" muted playsinline preload="metadata" poster="airpurifier-hero.png" aria-label="AirPurifier product video">
+      <source src="Air_purifier_vid.mp4" type="video/mp4">
+    </video>
+  </div>
+  <section class="hero-highlights" aria-labelledby="highlights-title">
+    <div class="highlights-header"><h2 id="highlights-title">Get the highlights.</h2><a class="watch-film" href="#heroVideo">Watch the film <span aria-hidden="true">▶</span></a></div>
+    <div class="highlight-track" id="highlightTrack" aria-label="AirPurifier highlights">
+      <article class="highlight-card">
+        <img src="airpurifier-hero.png" alt="">
+        <div class="highlight-copy"><span class="highlight-index">01 · Design</span><h3>A calm presence<br>for your space.</h3></div>
+      </article>
+      <article class="highlight-card">
+        <div class="highlight-graphic" aria-hidden="true"><span class="highlight-number">360°</span><div class="highlight-air-lines"><i></i><i></i><i></i></div></div>
+        <div class="highlight-copy"><span class="highlight-index">02 · Airflow</span><h3>Air from<br>every side.</h3></div>
+      </article>
+      <article class="highlight-card">
+        <div class="highlight-graphic" aria-hidden="true"><div class="filter-stack"><i></i><i></i><i></i></div></div>
+        <div class="highlight-copy"><span class="highlight-index">03 · Filtration</span><h3>Layers with<br>a purpose.</h3></div>
+      </article>
+    </div>
+    <div class="highlight-controls">
+      <div class="highlight-dots" role="group" aria-label="Choose a highlight">
+        <button class="highlight-dot" type="button" aria-label="Show design highlight" aria-current="true"></button>
+        <button class="highlight-dot" type="button" aria-label="Show airflow highlight" aria-current="false"></button>
+        <button class="highlight-dot" type="button" aria-label="Show filtration highlight" aria-current="false"></button>
+      </div>
+      <button class="highlight-play" type="button" aria-label="Play the product film">▶</button>
+    </div>
+  </section>
+  <div class="hero-copy">
+    <div class="eyebrow">A new perspective on clean air</div>
+    <h1>Breathe<br><span>Beyond.</span></h1>
+    <p>Meet a considered approach to indoor air. AirPurifier combines a clean, architectural form with a multi-stage filtration concept designed for everyday spaces.</p>
+    <div class="actions"><a class="button button-primary" href="#showcase">Explore the product ↗</a><a class="text-link" href="#technology">Discover the technology ↓</a></div>
+    <div class="hero-stats">
+      <div class="stat"><strong>360°</strong><small>AIR INTAKE CONCEPT</small></div>
+      <div class="stat"><strong>Multi</strong><small>STAGE FILTRATION</small></div>
+      <div class="stat"><strong>Quiet</strong><small>DESIGN PRIORITY</small></div>
+    </div>
+  </div>
+  <div class="product-stage" id="stage">
+    <img class="product-image" src="airpurifier-hero.png" alt="Air purifier with a blue illuminated top and white cylindrical body">
+  </div>
+</section>
+
+<section class="design-section" aria-labelledby="design-title">
+  <div class="design-inner">
+    <div class="design-heading">
+      <span class="design-kicker">Design</span>
+      <h2 id="design-title">Considered<br>from every angle.</h2>
+    </div>
+    <div class="design-panel">
+      <div class="design-feature-list" aria-label="AirPurifier design features">
+        <div class="design-feature"><button class="design-feature-toggle" type="button" aria-expanded="false" aria-controls="design-detail-airflow"><span class="design-plus" aria-hidden="true">+</span><span>360° air intake</span></button><p class="design-feature-detail" id="design-detail-airflow" hidden>Air enters around the cylindrical body as part of the purifier’s all-around intake concept.</p></div>
+        <div class="design-feature"><button class="design-feature-toggle" type="button" aria-expanded="false" aria-controls="design-detail-filter"><span class="design-plus" aria-hidden="true">+</span><span>Multi-stage filtration</span></button><p class="design-feature-detail" id="design-detail-filter" hidden>Layered filter media brings pre-filter, HEPA and activated-carbon stages together in one concept.</p></div>
+        <div class="design-feature"><button class="design-feature-toggle" type="button" aria-expanded="false" aria-controls="design-detail-quiet"><span class="design-plus" aria-hidden="true">+</span><span>Quiet-first approach</span></button><p class="design-feature-detail" id="design-detail-quiet" hidden>A calm product direction for everyday rooms, with performance details to be verified in testing.</p></div>
+        <div class="design-feature"><button class="design-feature-toggle" type="button" aria-expanded="false" aria-controls="design-detail-controls"><span class="design-plus" aria-hidden="true">+</span><span>Controls at a glance</span></button><p class="design-feature-detail" id="design-detail-controls" hidden>The top-mounted control surface keeps the interaction visible and close at hand.</p></div>
+        <div class="design-feature"><button class="design-feature-toggle" type="button" aria-expanded="false" aria-controls="design-detail-form"><span class="design-plus" aria-hidden="true">+</span><span>A form that fits in</span></button><p class="design-feature-detail" id="design-detail-form" hidden>A soft white cylindrical body and a restrained silhouette are designed to sit naturally in modern spaces.</p></div>
+      </div>
+      <div class="design-panel-art"><img src="airpurifier-hero.png" alt="Close-up of the AirPurifier’s blue top control surface and white body"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section showcase" id="showcase">
+  <div class="section-heading"><div class="eyebrow">The AirPurifier experience</div><h2>Designed to make<br>the air feel different.</h2><p>Explore the silhouette, airflow concept and thoughtful engineering of the AirPurifier design.</p></div>
+  <div class="showcase-grid">
+    <article class="showcase-card large"><div class="card-index">01 / THE DESIGN</div><h3>Quietly confident.</h3><p>A tall cylindrical silhouette, a soft matte finish and a form designed to sit naturally in modern interiors.</p><div class="card-art"><div class="mini-purifier"></div></div></article>
+    <article class="showcase-card"><div class="card-index">02 / AIRFLOW</div><h3>Air in motion.</h3><p>A surrounding-air intake concept and a top outlet complete the product's airflow design.</p><div class="card-art air-lines"><i></i><i></i><i></i></div></article>
+    <article class="showcase-card"><div class="card-index">03 / FILTRATION</div><h3>Layers of care.</h3><p>A replaceable multi-stage filter concept brings several filtration functions together.</p><div class="card-art layers-art"><i></i><i></i><i></i></div></article>
+  </div>
+  <div class="spec-strip"><div class="spec"><strong>360°</strong><span>INTAKE CONCEPT</span></div><div class="spec"><strong>Multi-stage</strong><span>FILTER ARCHITECTURE</span></div><div class="spec"><strong>Matte</strong><span>WHITE FINISH CONCEPT</span></div><div class="spec"><strong>Modern</strong><span>CYLINDRICAL FORM</span></div></div>
+</section>
+
+<section class="section" id="features">
+  <div class="section-heading"><div class="eyebrow">Designed around everyday life</div><h2>Clean design.<br>Considered details.</h2><p>From the air intake to the top outlet, each visible detail has a role in the product concept.</p></div>
+  <div class="features-grid">
+    <article class="feature"><div class="feature-icon">◎</div><h3>360° Air Intake</h3><p>The cylindrical intake concept allows air to enter around the body of the purifier.</p></article>
+    <article class="feature"><div class="feature-icon">◉</div><h3>Multi-stage Filtration</h3><p>Layered filtration is designed to address different types of airborne particles and odours.</p></article>
+    <article class="feature"><div class="feature-icon">≋</div><h3>Quiet-first Design</h3><p>A product direction that prioritizes comfortable use in everyday indoor spaces.</p></article>
+    <article class="feature"><div class="feature-icon">✧</div><h3>Odour Reduction</h3><p>An activated-carbon stage can help adsorb certain household odours and gases.</p></article>
+    <article class="feature"><div class="feature-icon">◌</div><h3>Minimal Form</h3><p>A restrained silhouette and neutral finish designed to complement modern interiors.</p></article>
+    <article class="feature"><div class="feature-icon">⌁</div><h3>Simple Interaction</h3><p>A clean interface concept keeps everyday operation straightforward.</p></article>
+  </div>
+</section>
+
+<section class="section technology" id="technology">
+  <div class="section-heading"><div class="eyebrow">Inside the technology</div><h2>Every layer has a purpose.</h2><p>A conceptual exploded view of the purifier's main assemblies and filtration stages.</p></div>
+  <div class="tech-layout">
+    <div class="exploded-visual" aria-label="Conceptual exploded arrangement of purifier components">
+      <div class="exploded-stack"><div class="part shell"></div><div class="part"></div><div class="part filter"></div><div class="part carbon"></div><div class="part fan"></div><div class="part base"></div></div>
+    </div>
+    <div class="tech-list">
+      <div class="tech-item"><span class="tech-num">01</span><div><h3>Outer housing</h3><p>The external shell protects the internal assembly and establishes the product's clean cylindrical form.</p></div></div>
+      <div class="tech-item"><span class="tech-num">02</span><div><h3>Pre-filter</h3><p>Designed to catch larger particles such as dust, lint and hair before air reaches finer filtration.</p></div></div>
+      <div class="tech-item"><span class="tech-num">03</span><div><h3>HEPA filter</h3><p>A properly specified and tested HEPA filter can capture fine airborne particles.</p></div></div>
+      <div class="tech-item"><span class="tech-num">04</span><div><h3>Activated carbon</h3><p>Carbon media can help adsorb certain gases and household odours, depending on its amount and design.</p></div></div>
+      <div class="tech-item"><span class="tech-num">05</span><div><h3>Fan and air outlet</h3><p>The fan moves air through the filter assembly and the outlet returns treated air to the room.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="specifications">
+  <div class="section-heading"><div class="eyebrow">Product information</div><h2>Details matter.</h2><p>Concept specifications shown for the design stage. Replace these with verified production values before publishing for sale.</p></div>
+  <div class="spec-grid">
+    <div class="spec-card"><span>FORM FACTOR</span><strong>Cylindrical tower</strong></div>
+    <div class="spec-card"><span>BODY FINISH</span><strong>Matte white concept</strong></div>
+    <div class="spec-card"><span>AIR INTAKE</span><strong>360° concept</strong></div>
+    <div class="spec-card"><span>FILTER DESIGN</span><strong>Multi-stage</strong></div>
+    <div class="spec-card"><span>FILTER MEDIA</span><strong>Pre-filter / HEPA / Carbon</strong></div>
+    <div class="spec-card"><span>CONTROLS</span><strong>To be finalized</strong></div>
+  </div>
+  <p class="disclaimer">Performance values such as CADR, room coverage, noise level, power consumption, filter efficiency and replacement interval are intentionally not claimed here. Add only values supported by product testing and supplier documentation.</p>
+</section>
+
+<section class="cta" id="buy">
+  <div class="eyebrow">A breath of something better</div><h2>Fresh air starts here.</h2><p>AirPurifier · Breathe Beyond.</p>
+  <a class="button button-primary" href="mailto:hello@airpurifier.example?subject=AirPurifier%20Product%20Enquiry">Enquire about the product ↗</a>
+</section>
+</main>
+
+<footer class="footer">
+  <a class="brand" href="#home"><svg viewBox="0 0 50 50" fill="none" aria-hidden="true"><path d="M5 15C16 6 29 8 39 13c6 3 5 9-2 10" stroke="#2a4b78" stroke-width="3.2" stroke-linecap="round"/><path d="M4 25c12-8 27-7 36 0 6 5 1 11-7 8" stroke="#2a4b78" stroke-width="3.2" stroke-linecap="round"/><path d="M9 35c8-5 17-5 23 0" stroke="#2a4b78" stroke-width="3.2" stroke-linecap="round"/></svg><span class="brand-name">Air<span>Purifier</span></span></a>
+  <span>© 2026 AirPurifier. Breathe Beyond.</span><a href="#home">Back to top ↑</a>
+</footer>
+
+<script>
+const menuToggle=document.getElementById('menuToggle'),navlinks=document.getElementById('navlinks');
+function setMenuOpen(open){navlinks.classList.toggle('open',open);menuToggle.setAttribute('aria-expanded',String(open));menuToggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');menuToggle.textContent=open?'×':'☰';}
+menuToggle.addEventListener('click',()=>setMenuOpen(menuToggle.getAttribute('aria-expanded')!=='true'));
+navlinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenuOpen(false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuToggle.getAttribute('aria-expanded')==='true'){setMenuOpen(false);menuToggle.focus();}});
+document.querySelectorAll('.design-feature-toggle').forEach(button=>button.addEventListener('click',()=>{
+  const open=button.getAttribute('aria-expanded')==='true';
+  document.querySelectorAll('.design-feature-toggle').forEach(item=>{
+    item.setAttribute('aria-expanded','false');
+    document.getElementById(item.getAttribute('aria-controls')).hidden=true;
+  });
+  if(!open){button.setAttribute('aria-expanded','true');document.getElementById(button.getAttribute('aria-controls')).hidden=false;}
+}));
+const heroVideo=document.querySelector('.hero-video'),motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
+if(!motionPreference.matches)heroVideo.play().catch(()=>{});
+motionPreference.addEventListener?.('change',event=>{if(event.matches)heroVideo.pause();else heroVideo.play().catch(()=>{});});
+const highlightTrack=document.getElementById('highlightTrack'),highlightCards=[...highlightTrack.querySelectorAll('.highlight-card')],highlightDots=[...document.querySelectorAll('.highlight-dot')];
+highlightDots.forEach((dot,index)=>dot.addEventListener('click',()=>highlightCards[index].scrollIntoView({behavior:motionPreference.matches?'auto':'smooth',block:'nearest',inline:'center'})));
+highlightTrack.addEventListener('scroll',()=>{
+  const center=highlightTrack.getBoundingClientRect().left+highlightTrack.clientWidth/2;
+  let active=0,best=Infinity;
+  highlightCards.forEach((card,index)=>{const rect=card.getBoundingClientRect(),distance=Math.abs(rect.left+rect.width/2-center);if(distance<best){best=distance;active=index;}});
+  highlightDots.forEach((dot,index)=>dot.setAttribute('aria-current',String(index===active)));
+},{passive:true});
+document.querySelector('.highlight-play').addEventListener('click',()=>{document.getElementById('heroVideo').scrollIntoView({behavior:motionPreference.matches?'auto':'smooth',block:'center'});document.getElementById('heroVideo').play().catch(()=>{});});
+document.querySelector('.watch-film').addEventListener('click',event=>{event.preventDefault();document.getElementById('heroVideo').scrollIntoView({behavior:motionPreference.matches?'auto':'smooth',block:'center'});document.getElementById('heroVideo').play().catch(()=>{});});
+</script>
+</body>
+</html>
